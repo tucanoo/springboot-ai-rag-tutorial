@@ -7,8 +7,7 @@ every answer, and politely says "I don't know" when the answer is not in its kno
 Built with **Spring Boot 4**, **Spring AI**, **OpenAI**, and **PostgreSQL + pgvector** — no Python
 and no separate vector database.
 
-> 📖 **Full step-by-step tutorial:** **[Spring AI in Production: Building a RAG Application with Spring Boot 4 and PostgreSQL pgvector](https://tucanoo.com/blog/REPLACE-WITH-PUBLISHED-TUTORIAL-URL)**
-> *(placeholder — update this link once the article is published)*
+> 📖 **Full step-by-step tutorial:** **[Spring AI in Production: Building a RAG Application with Spring Boot 4 and PostgreSQL pgvector](https://tucanoo.com/spring-ai-rag-spring-boot-pgvector)**
 
 ---
 
