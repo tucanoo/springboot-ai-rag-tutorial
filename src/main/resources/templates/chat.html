@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tucanoo Cloud — Support Assistant</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css">
+</head>
+<body>
+<div class="chat-app">
+    <header class="chat-header">
+        <div class="logo">☁️</div>
+        <div>
+            <h1>Tucanoo Cloud Support</h1>
+            <p>Ask a question. Answers come from our help articles.</p>
+        </div>
+    </header>
+
+    <main id="messages" class="messages">
+        <div class="message assistant">
+            <div class="bubble">
+                Hi! 👋 I'm the Tucanoo Cloud support assistant. Ask me anything about your account,
+                billing, the API, or your projects.
+            </div>
+        </div>
+    </main>
+
+    <div class="suggestions" id="suggestions">
+        <button type="button" class="chip">How do I reset my password?</button>
+        <button type="button" class="chip">What are the API rate limits on the Pro plan?</button>
+        <button type="button" class="chip">What is your refund policy?</button>
+        <button type="button" class="chip">Which regions are available?</button>
+    </div>
+
+    <form id="chat-form" class="composer">
+        <input id="question" type="text" autocomplete="off"
+               placeholder="Type your question…" required>
+        <button id="send" type="submit">Send</button>
+    </form>
+</div>
+
+<script th:src="@{/js/chat.js}" src="/js/chat.js"></script>
+</body>
+</html>

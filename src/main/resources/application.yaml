@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: support-rag
+
+  # Point at your own PostgreSQL (must have the pgvector extension installed).
+  datasource:
+    url: jdbc:postgresql://localhost:5432/spring-ai-rag
+    username: postgres
+    password: postgres
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini          # small, cheap chat model (confirm current id during build)
+          temperature: 0.2            # low = stay close to the retrieved context
+      embedding:
+        options:
+          model: text-embedding-3-small   # 1536 dimensions
+
+    vectorstore:
+      pgvector:
+        initialize-schema: true       # creates the vector_store table + 'vector' extension
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536              # MUST match the embedding model above
+
+# Application settings
+app:
+  kb:
+    location: classpath:/kb/*.md   # where the knowledge-base markdown files live
+  rag:
+    top-k: 4                       # how many chunks to retrieve per question
+    similarity-threshold: 0.45     # ignore matches weaker than this (0.0 = keep all)
+
+logging:
+  level:
+    org.springframework.ai: INFO
